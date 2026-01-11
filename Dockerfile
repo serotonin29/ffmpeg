@@ -1,8 +1,11 @@
-FROM n8nio/n8n:2.2.6
-
-USER root
+FROM node:20-alpine
 
 RUN apk add --no-cache ffmpeg
 
-USER node
+WORKDIR /app
+COPY server.js .
 
+RUN npm install express multer
+
+EXPOSE 3000
+CMD ["node", "server.js"]
